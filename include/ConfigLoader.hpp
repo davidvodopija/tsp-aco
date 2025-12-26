@@ -10,6 +10,7 @@ struct AcoConfig {
     double alpha = 1.0;
     double beta = 2.0;
     double evaporation = 0.95;
+    double initialPheromones = 0.1;
 };
 
 class ConfigLoader {

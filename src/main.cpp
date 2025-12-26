@@ -1,6 +1,7 @@
 #include <filesystem>
 #include <iostream>
 
+#include "AntColony.hpp"
 #include "ConfigLoader.hpp"
 #include "Tsp95Reader.hpp"
 
@@ -37,7 +38,15 @@ int main(int argc, char* argv[]) {
                 try {
                     TspInstance instance = Tsp95Reader::read(filePath);
 
-                    double result = 0.0;
+                    AntColony ac(instance.distanceMatrix,
+                                 config.nAnts,
+                                 config.nBest,
+                                 config.nIterations,
+                                 config.alpha,
+                                 config.beta,
+                                 config.evaporation,
+                                 config.initialPheromones);
+                    double result = ac.run();
 
                     std::cout << std::left << std::setw(20) << instance.name << std::setw(10) << instance.dimension
                               << std::setw(15) << std::fixed << std::setprecision(2) << result << instance.comment

@@ -43,6 +43,8 @@ AcoConfig ConfigLoader::load(const std::string& filepath) {
                     config.beta = std::stod(value);
                 else if (key == "EVAPORATION")
                     config.evaporation = std::stod(value);
+                else if (key == "INITIAL_PHEROMONES")
+                    config.initialPheromones = std::stod(value);
             }
             catch (...) {
                 std::cerr << "Warning: Failed to parse value for key: " << key << std::endl;

@@ -1,7 +1,7 @@
 #pragma once
 #include <cmath>
+#include <random>
 #include <string>
-
 
 class Utils {
    public:
@@ -12,4 +12,11 @@ class Utils {
         double dy = y1 - y2;
         return std::sqrt(dx * dx + dy * dy);
     }
+
+    static double randomDouble(double min, double max);
+
+    static int randomInt(int min, int max);
+
+   private:
+    static std::mt19937& getEngine();
 };
