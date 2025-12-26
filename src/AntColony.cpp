@@ -67,8 +67,6 @@ AntColony::Path AntColony::generatePath(int startNode) {
     visited[startNode] = true;
     int curr = startNode;
 
-    // std::cout << numCities << std::endl;
-
     for (int i = 0; i < numCities - 1; ++i) {
         int next = selectNextCity(curr, visited);
         path.distance += distances[curr][next];
@@ -105,7 +103,6 @@ int AntColony::selectNextCity(int currentCity, const std::vector<bool>& visited)
             if (currentSum >= r) return i;
         }
     }
-    // std::cout << currentSum << " " << r << std::endl;
     assert(false);
 }
 
