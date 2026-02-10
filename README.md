@@ -6,7 +6,6 @@ A high-performance C++17 implementation of the **Ant Colony Optimization** algor
 ## Features
 
 *   **TSPLIB Support:** robust parsing of standard `.tsp` files (EUC_2D).
-*   **Modular Architecture:** Separation of concerns using modern C++ design patterns (Solver, Config Loader, Data Reader).
 *   **Configurable:** Algorithm hyperparameters (Alpha, Beta, Evaporation) are tuned via an external configuration file.
 *   **Benchmarking:** Automatic calculation of the "Gap" percentage against optimal solutions (`solutions.txt`).
 *   **Performance:** written in C++17, utilizing `std::filesystem` and optimized vector operations.
